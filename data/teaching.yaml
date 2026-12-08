@@ -1,4 +1,30 @@
 
+- term: Spring 2027 (syllabi in progress)
+  courses:
+    - title: "Research Design for Political Science PhD Students"
+      url: https://static.jakebowers.org/MISC/PS522_Syllabus_Spring2027.pdf
+      description: ""
+    - title: "The First Year Research Paper Workshop for Political Science PhD Students"
+      url: https://static.jakebowers.org/MISC/PS597_Syllabus_Spring2027.pdf
+      description: ""
+    - title: "Causal Inference for Observational Studies"
+      url: https://static.jakebowers.org/MISC/PS590_Causal_Syllabus_Spring2027.pdf
+      description: "This eight-week course for students in the PoliSciU
+      Consortium introduces students to approaches to causal inference in
+      non-randomized studies. We start with cross-sectional designs and move to
+      designs that observe the same units repeatedly over time. The
+      cross-sectional techniques include matching, regression discontinuity,
+      and natural experiments. The techniques for repeated observations include
+      difference-in-differences, event studies, synthetic controls, and the
+      modern replacements for two-way fixed effects models that researchers use
+      when units adopt a policy at different times. We pair every estimate or
+      test with a sensitivity analysis that asks how far the assumptions behind
+      it would have to fail to change the conclusion. Students apply these
+      methods to real datasets using R. Key texts are Paul Rosenbaum's *Design
+      of Observational Studies* (2nd ed.) and *An Introduction to the Theory of
+      Observational Studies*, and Scott Cunningham's *Causal Inference: The
+      Mixtape*."
+
 - term: Fall 2026
   courses:
     - title: "Introduction to Applied Statistics in Political Science: Description, Comparison, Estimation, Inference"
