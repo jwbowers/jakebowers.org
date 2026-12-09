@@ -428,6 +428,27 @@ def load_courses(courses_path: Path):
     return yaml.safe_load(courses_path.read_text(encoding='utf-8')) if courses_path.exists() else []
 
 
+def load_students(students_path: Path) -> dict:
+    """Load the Students page data.
+
+    The free-text fields carry Markdown links (to papers and software), so
+    they are converted to HTML here, as project descriptions are, and the
+    template renders them with |safe.
+    """
+    data = yaml.safe_load(students_path.read_text(encoding='utf-8')) if students_path.exists() else {}
+    for key in ('current', 'coauthors', 'committees'):
+        data[key] = data.get(key) or []
+    if data.get('intro'):
+        data['intro'] = render_markdown_links(data['intro'].strip())
+    for person in data['current']:
+        if person.get('work'):
+            person['work'] = render_markdown_links(person['work'].strip())
+    for person in data['coauthors']:
+        if person.get('joint_work'):
+            person['joint_work'] = render_markdown_links(person['joint_work'].strip())
+    return data
+
+
 def render_markdown_links(value: str) -> str:
     return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', value)
 
@@ -617,6 +638,53 @@ def resolve_vita_version(config: dict, config_path: Path) -> str:
     return digest
 
 
+# Pages the draft's navigation bar links to. The draft is emailed as a single
+# file, so its links must point at the live site rather than at files beside it.
+LIVE_SITE = 'https://jakebowers.org/'
+NAV_PAGES = ('index.html', 'publications.html', 'projects.html',
+             'teaching.html', 'future-politics.html')
+
+
+def write_students_page(env, common, students, base_dir: Path) -> Path:
+    """Write the Students page, publicly or as a private draft.
+
+    When common['show_students'] is true, the page goes to the repo root like
+    every other page, and the navigation bar links to it.
+
+    Otherwise the page names students who have not yet agreed to be listed,
+    so it must not reach the public repo or the deploy. It is written instead
+    to drafts/students-draft.html, which .gitignore excludes. That draft is
+    one self-contained file: the stylesheet is inlined and the navigation
+    links point at the live site, so Jake can send it to the students as an
+    attachment and it displays correctly on their machines.
+    """
+    template = env.get_template('students.html')
+    if common['show_students']:
+        out = base_dir / 'students.html'
+        out.write_text(template.render(**common, title='Students', students=students),
+                       encoding='utf-8')
+        return out
+    html = template.render(**common, title='Students (draft)', students=students, draft=True)
+    css = (base_dir / 'static' / 'css' / 'style.css').read_text(encoding='utf-8')
+    html = html.replace(
+        '<link rel="stylesheet" href="static/css/style.css" />',
+        '<style>\n' + css + '\n</style>',
+    )
+    for page in NAV_PAGES:
+        html = html.replace(f'href="{page}"', f'href="{LIVE_SITE}{page}"')
+    html = html.replace('href="static/', f'href="{LIVE_SITE}static/')
+    out_dir = base_dir / 'drafts'
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / 'students-draft.html'
+    out.write_text(html, encoding='utf-8')
+    # A students.html left in the root from an earlier public build would be
+    # picked up by "git add" and deployed, so remove it while in draft mode.
+    stale = base_dir / 'students.html'
+    if stale.exists():
+        stale.unlink()
+    return out
+
+
 def generate_site():
     base_dir = Path(__file__).parent
     data_dir = base_dir / 'data'
@@ -637,6 +705,7 @@ def generate_site():
     # load projects and courses
     current_projects, backburner_projects, software_projects = load_projects(data_dir / 'projects.yaml')
     courses = load_courses(data_dir / 'teaching.yaml')
+    students = load_students(data_dir / 'students.yaml')
     # set up Jinja environment
     env = Environment(
         loader=FileSystemLoader(str(base_dir / 'templates')),
@@ -656,6 +725,9 @@ def generate_site():
         'static_path': 'static',
         'goatcounter_code': goatcounter_code,
         'vita_version': vita_version,
+        # The Students page stays off the public site until Jake sets
+        # publish_students; see write_students_page.
+        'show_students': bool(config.get('publish_students', False)),
     }
     # Generate index
     index_template = env.get_template('index.html')
@@ -683,6 +755,8 @@ def generate_site():
     teaching_template = env.get_template('teaching.html')
     teaching_html = teaching_template.render(**common, title='Teaching', courses=courses)
     (base_dir / 'teaching.html').write_text(teaching_html, encoding='utf-8')
+    # Generate students (public page or private draft)
+    write_students_page(env, common, students, base_dir)
     # Generate Future Politics
     future_template = env.get_template('future_politics.html')
     future_html = future_template.render(

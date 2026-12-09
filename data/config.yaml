@@ -12,3 +12,8 @@ vita_version: "e9b9016ef6f7"
 # Sign up free at https://www.goatcounter.com/
 goatcounter_code: "jakebowers"
 
+# Students page. While false, the generator leaves students.html and its
+# navigation link out of the public site and writes a self-contained draft to
+# drafts/students-draft.html (git-ignored) for the students to read first.
+# Set to true once every student listed has agreed to appear.
+publish_students: false
