@@ -9,7 +9,7 @@ vaccination attitudes in the USA, tax behavior and attitudes in Malawi, and the
 perceptions of group relationships in neighborhoods in Canada.
 
 The Society for Political Methodology elected him a Fellow in 2025. He
-currently serves as the Methods Director for the [Evidence in Governance and
+currently serves as an elected Board Member for the [Evidence in Governance and
 Politics (EGAP)](https://egap.org) network and co-founder and co-director of
 the new Arnold Ventures Criminal Justice Research network.
 
@@ -18,7 +18,7 @@ applied statistics of causal inference, and public policy with the [Office of
 Evaluation Sciences](https://oes.gsa.gov) in the General Services
 Administration of the US Federal Government (during 2015 the OES was publicly
 known as the [White House Social and Behavioral Sciences
-Team](https://web.archive.org/web/20250516010449/https://sbst.gov./)), [The Policy Lab @ Brown
+Team](https://web.archive.org/web/20250516010449/https://sbst.gov./)) where he worked on [Vote.gov](https://vote.gov) among many other projects, [The Policy Lab @ Brown
 University](https://thepolicylab.brown.edu), as a Research Affiliate and Fellow
 at the [Center for Advanced Study in the Behavioral
 Sciences](https://casbs.stanford.edu), where he co-founded the [Causal
