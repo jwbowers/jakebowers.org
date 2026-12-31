@@ -10,3 +10,11 @@ static/papers/*.rnw
 # Session handoff notes stay local: the repo is public and the deploy
 # publishes every tracked file to jakebowers.org.
 HANDOFF.md
+
+# Drafts shown to people before a page goes public. The repo is public, so a
+# draft must never be tracked.
+drafts/
+# The Students page data names current students. Keep it out of the public
+# repo until each of them has agreed to be listed; delete this line when
+# publish_students in data/config.yaml becomes true.
+data/students.yaml

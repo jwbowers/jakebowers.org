@@ -8,17 +8,6 @@ current:
         url: https://www.tomleavitt.com/
       - name: Luke Miratrix
         url: https://www.gse.harvard.edu/directory/faculty/luke-miratrix
-
-  - title: "Detecting Where Effects Occur by Testing Hypotheses in Order"
-    description: |
-      Joint work with Nuole Chen and David Kim, including the manytestsr R package. Experimental evaluations of public policies often randomize a new intervention within many sites or blocks. After an overall statistically significant result is reported the natural question from a policy maker is: \emph{where} did effects occur? Standard adjustments for multiple testing answer this question with little power because they ignore how the experiment is organized: blocks nest within cohorts, sites, and districts. We organize the hypotheses in the shape of a tree that follows this administrative structure and test them top-down. We test the overall null at the root, then within groups of blocks, and finally individual blocks, stopping at any branch where the null is not rejected. A stopping rule and valid tests at each node suffice for weak control of the family-wise error rate (FWER). The corrected error loads exceed one in all 25 MDRC trials at the planning effect size of 0.20. We withdrew the strong-control guarantee for the adaptive pruning schedule and its switching rule, and are recomputing the comparison with Hommel. The error-load results for prespecified trees require conditional validity and conservative bounds on the chance of reaching each node. Whether our randomization tests satisfy that conditional-validity requirement remains open.
-    url: https://arxiv.org/abs/2602.21068
-    coauthors:
-      - name: Nuole Chen
-        url: https://mitgovlab.org/people/nuole-lula-chen/
-      - name: David Kim
-        url: https://stat.illinois.edu/directory/profile/davidk9
-
   - title: "Randomization Tests for Distributions of Individual Treatment Effects via Combined Rank Statistics"
     description: |
       Joint work with David Kim, Yongchang Su, and Xinran Li. What proportion of treated units actually benefited from an experimental intervention? What is the median or the largest individual treatment effect? This paper develops methods for answering such questions about the distribution of individual causal effects in randomized experiments. Existing approaches require the analyst to select a rank-based test statistic before observing the data. A poor choice can substantially reduce power, while searching over multiple test statistics and adjusting for multiplicity using Bonferroni correction also incurs power loss. We propose inference procedures that adaptively combine multiple rank-based statistics while maintaining finite-sample validity. For stratified experiments, we further develop weighting schemes that effectively aggregate evidence across strata of heterogeneous sizes. The resulting combined test achieves power comparable to, or exceeding, that of the best individual test, without requiring prior knowledge of the optimal statistic. When applied to a randomized experiment evaluating a teacher training program, the combined test suggests that roughly half of treated teachers benefited, whereas a single rank-based test may indicate only a small minority. Thus, the choice of test determined whether the program appears broadly successful or narrowly effective. Revise and resubmit at the Annals of Applied Statistics.
@@ -47,6 +36,24 @@ current:
     coauthors:
       - name: Matias López
         url: https://matiaslopezuy.wixsite.com/matiaslopez
+
+  - title: "Agentic Reanalysis of Randomized Experiments"
+    description: |
+      Joint work with Mike DiDomenico. In our experience, two analysts of the same randomized experiment who follow the same pre-analysis plan rarely report exactly the same estimates, because the authors of a plan cannot anticipate every decision about cleaning the data let alone the detailed decisions required in using software to estimate effects and calculate the results of hypothesis tests. We propose a system in which many AI agents, built on large language models, read and interpret the analysis plan. Each agent then does the analysis and data cleaning implied by its interpretation of the plan and design of the study and collected data. The primary analysis team can then learn how results might differ if, say, "robust standard error", is interpreted in multiple different ways, or if missing data is treated differently. The primary analysis team can use such a report when they decide how to explain and interpret the results of the study for the policy makers who will act on it. This paper focuses on randomized experiments. Later in this research program we will extend our approach to large quantitative observational studies and qualitative research of the kind that we have done with the Office of Evaluation Sciences. This is very early work.
+    url: null
+    coauthors:
+      - name: Mike DiDomenico
+        url: https://www.linkedin.com/in/michael-didomenico-524b6521/
+
+  - title: "Detecting Where Effects Occur by Testing Hypotheses in Order"
+    description: |
+      Joint work with Nuole Chen and David Kim, including the manytestsr R package. Experimental evaluations of public policies often randomize a new intervention within many sites or blocks. After an overall statistically significant result is reported the natural question from a policy maker is: \emph{where} did effects occur? Standard adjustments for multiple testing answer this question with little power because they ignore how the experiment is organized: blocks nest within cohorts, sites, and districts. We organize the hypotheses in the shape of a tree that follows this administrative structure and test them top-down. We test the overall null at the root, then within groups of blocks, and finally individual blocks, stopping at any branch where the null is not rejected. A stopping rule and valid tests at each node suffice for weak control of the family-wise error rate (FWER). The corrected error loads exceed one in all 25 MDRC trials at the planning effect size of 0.20. We withdrew the strong-control guarantee for the adaptive pruning schedule and its switching rule, and are recomputing the comparison with Hommel. The error-load results for prespecified trees require conditional validity and conservative bounds on the chance of reaching each node. Whether our randomization tests satisfy that conditional-validity requirement remains open.
+    url: https://arxiv.org/abs/2602.21068
+    coauthors:
+      - name: Nuole Chen
+        url: https://mitgovlab.org/people/nuole-lula-chen/
+      - name: David Kim
+        url: https://stat.illinois.edu/directory/profile/davidk9
 
   - title: The Causal Inference for Social Impact (CISIL) Data Challenge
     description: |
@@ -101,7 +108,6 @@ current:
       - name: Gareth Nellis
       - name: Anjali Thomas
       - name: Susan Hyde
-
 backburner:
   - title: "How to Increase the Precision of Causal Inferences in Experiments Using Machine Learning (but without Data Snooping)"
     description: |
