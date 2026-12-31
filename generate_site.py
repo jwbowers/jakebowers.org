@@ -658,6 +658,10 @@ def write_students_page(env, common, students, base_dir: Path) -> Path:
     links point at the live site, so Jake can send it to the students as an
     attachment and it displays correctly on their machines.
     """
+    if not common['show_students'] and 'students.html' not in env.list_templates():
+        # GitHub has no copy of templates/students.html, because the students
+        # have not agreed yet. Skip the page there so the other pages deploy.
+        return None
     template = env.get_template('students.html')
     if common['show_students']:
         out = base_dir / 'students.html'
